@@ -16,8 +16,8 @@
 * `vagrant up`
   * (ignore) Exceptions: Exception: Your MEDIA_ROOT setting has to be a directory other than your madrona or project media folder!
 * `vagrant ssh`
-* `dj loaddata data_manager/fixtures/.......json` [ dj is alias for `python manage.py` ]
-* `dj loaddata mp-settings/fixtures/.......json`
+* `dj loaddata data_manager/fixtures/ofr_data_manager.json` [ dj is alias for `python manage.py` ]
+* `dj loaddata mp-settings/fixtures/ofr_mp_settings.json`
 * `dj site localhost:8000`
 * `dj createsuperuser`
 * `djrun` [ same as `python manage.py runserver 0.0.0.0:8000` ]
