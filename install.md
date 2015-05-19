@@ -23,4 +23,88 @@
 * `djrun` [ same as `python manage.py runserver 0.0.0.0:8000` ]
 * Point a browser at http://localhost:8000
 
+## Independent Server Setup
+* install:
+  * git
+  * python-dev
+  * python-pip
+  * python-virtualenv
+  * postgresql-9.3
+  * postgresql-9.3-postgis-2.1
+  * postgresql-server-dev-9.3
 
+* Check out the code into /usr/local/apps/
+* Create and update mp/settings_local.py
+  * SECRET_KEY = [something new]
+  * DATABASES 
+    * 'NAME': 'efh'
+    * 'USER': 'efhdbuser'           <- create in following step
+    * 'HOST': 'localhost'
+    * 'PASSWORD': 'efhdbpassword' <- create in following step
+  * MEDIA_ROOT = '/home/vagrant/marine-planner/media' 
+  * MEDIA_URL = '/media/'
+  * SOCKET_URL = ''
+  * SOCIAL_AUTH_GOOGLE_PLUS_KEY = ''
+  * SOCIAL_AUTH_GOOGLE_PLUS_SECRET = ''
+  * ADMIN_MEDIA_PATH = '/usr/local/apps/PEW-EFH/pew-env/python2.7/site-packages/django/contrib/admin/static/admin/'
+* Recreate steps in scripts/vagrant_provision.sh
+  * PROJECT_NAME="PEW-EFH"
+  * PROJECT_DIR=/usr/local/apps/PEW-EFH/mp
+  * VIRTUALENV_DIR=/usr/local/apps/PEW-EFH/pew-env
+  * APP_DB_NAME="efh"
+  * check `CREATE DATABASE` and `\connect` values (should be `$APP_DB_NAME`)
+  * all 'su - vagrant' instances are replaced with 'bash'
+  * PIP_DOWNLOAD_CACHE=/home/ubuntu/.pip_download_cache
+  * USER="ubuntu"
+
+`sudo su postgres`
+
+`createuser -P efhdbuser` <- from settings above, same with pw
+
+`exit`
+
+Add db user to pg_hba.conf:
+* `vim /etc/postgresql/9.3/main/pg_hba.conf`
+* add lines:
+  * `host    username   dbname    127.0.0.1/32  trust`   
+  * `host    username   dbname    ::1/128       trust`
+* save and close
+* restart postgres: `sudo service postgresql restart`
+
+`/usr/local/apps/PEW-efh/scripts/provision.sh`  <- whatever you named your provisioning script
+
+`sudo chown -R {username} /usr/local/apps/PEW-EFH/mp/logs/`
+
+`dj loaddata /usr/local/apps/PEW-EFH/mp/fixtures/layer-data.json`
+
+`dj loaddata /usr/local/apps/PEW-EFH/mp/fixtures/project-settings.json`
+
+`dj loaddata /usr/local/apps/PEW-EFH/mp/fixtures/project-settings.json`
+
+Get the SQL file created in the first steps of [this process](https://github.com/point97/marine-planner/blob/ofr/docs/Updating_for_new_grid.md#create-a-sql-file-and-load-new-gridcell-data) and put it somewhere handy.
+
+Following along, use these variations on those steps to load the data:
+
+`psql -U postgres -d efh -f /usr/local/apps/PEW-EFH/data/PEW_5nm_PUG.sql` <-replace file and path with your own
+
+`dj install_media`
+
+use `djrun` to test that things are working as expected
+
+## Installing on NGINX/uWSGI 
+For reference [go here](http://uwsgi-docs.readthedocs.org/en/latest/tutorials/Django_and_nginx.html)
+
+From inside your virualenv:
+* `sudo apt-get install libpcre3 libpcre3-dev`
+* `apt-get install uwsgi uwsgi-plugin-python`
+* `pip install uwsgi`
+* test uwsgi install with `uwsgi --http :8000 --wsgi-file /usr/local/apps/PEW-EFH/mp/wsgi.py`
+* `sudo apt-get install nginx`
+* `sudo cp /usr/local/apps/PEW-EFH/deploy/efh.conf /etc/nginx/sites-available/efh`
+* `sudo rm /etc/nginx/sites-enabled/default`
+* `sudo ln -s /etc/nginx/sites-available/efh /etc/nginx/sites-enables/efh`
+* `sudo service nginx (re)start`
+* copy relevant content from deploy/rc.local.template to /etc/rc.local to run uwsgi ini (deploy/efh_uwsgi.ini) on boot
+* `sudo chmod 777 /usr/local/apps/PEW-EFH/mp/logs/main.log` <- TODO: make this not necessary
+* `sudo reboot 0`
+* In a few minutes, test your URL in a browser to see that everything came up as expected
