@@ -38,22 +38,26 @@
   * SECRET_KEY = [something new]
   * DATABASES 
     * 'NAME': 'compass'
-    * 'USER': 'postgres'
+    * 'USER': 'compassdbuser'
   * MEDIA_ROOT = '/usr/local/apps/COMPASS/mediaroot/' 
   * MEDIA_URL = '/media/'
   * SOCKET_URL = ''
   * SOCIAL_AUTH_GOOGLE_PLUS_KEY = ''
   * SOCIAL_AUTH_GOOGLE_PLUS_SECRET = ''
   * ADMIN_MEDIA_PATH = '/usr/local/apps/COMPASS/odfw-env/python2.7/site-packages/django/contrib/admin/static/admin/'
-* Recreate steps in scripts/vagrant_provision.sh
+
+
+`cp /usr/local/apps/COMPASS/scripts/compass_provision.sh.template /usr/local/apps/COMPASS/scripts/compass_provision.sh`
+
+`chmod +x /usr/local/apps/COMPASS/scripts/compass_provision.sh`
+
+`vim /usr/local/apps/COMPASS/scripts/compass_provision.sh`
+  * DBUSER="compassdbuser"          <--- SET THIS
+  * USER="username"                 <--- SET THIS
   * PROJECT_NAME="COMPASS"
   * PROJECT_DIR=/usr/local/apps/COMPASS/mp
   * VIRTUALENV_DIR=/usr/local/apps/COMPASS/odfw-env
   * APP_DB_NAME="compass"
-  * check `CREATE DATABASE` and `\connect` values (should be `$APP_DB_NAME`)
-  * all 'su - vagrant' instances are replaced with 'bash'
-  * PIP_DOWNLOAD_CACHE=/home/ubuntu/.pip_download_cache
-  * USER="ubuntu"
 
 `sudo su postgres`
 
@@ -64,12 +68,12 @@
 Add db user to pg_hba.conf:
 * `vim /etc/postgresql/9.3/main/pg_hba.conf`
 * add lines:
-  * `host    username   dbname    127.0.0.1/32  trust`   
-  * `host    username   dbname    ::1/128       trust`
+  * `host    compassdbuser   dbname    127.0.0.1/32  trust`   
+  * `host    compassdbuser   dbname    ::1/128       trust`
 * save and close
 * restart postgres: `sudo service postgresql restart`
 
-`sudo /usr/local/apps/COMPASS/scripts/provision.sh`  <- whatever you named your provisioning script
+`sudo /usr/local/apps/COMPASS/scripts/compass_provision.sh`
 
 `sudo chown -R {username} /usr/local/apps/COMPASS/mp/logs/`
 
