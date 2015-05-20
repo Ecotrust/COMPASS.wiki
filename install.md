@@ -37,21 +37,19 @@
 * Create and update mp/settings_local.py
   * SECRET_KEY = [something new]
   * DATABASES 
-    * 'NAME': 'efh'
-    * 'USER': 'efhdbuser'           <- create in following step
-    * 'HOST': 'localhost'
-    * 'PASSWORD': 'efhdbpassword' <- create in following step
-  * MEDIA_ROOT = '/home/vagrant/marine-planner/media' 
+    * 'NAME': 'compass'
+    * 'USER': 'postgres'
+  * MEDIA_ROOT = '/usr/local/apps/COMPASS/mediaroot/' 
   * MEDIA_URL = '/media/'
   * SOCKET_URL = ''
   * SOCIAL_AUTH_GOOGLE_PLUS_KEY = ''
   * SOCIAL_AUTH_GOOGLE_PLUS_SECRET = ''
-  * ADMIN_MEDIA_PATH = '/usr/local/apps/PEW-EFH/pew-env/python2.7/site-packages/django/contrib/admin/static/admin/'
+  * ADMIN_MEDIA_PATH = '/usr/local/apps/COMPASS/odfw-env/python2.7/site-packages/django/contrib/admin/static/admin/'
 * Recreate steps in scripts/vagrant_provision.sh
-  * PROJECT_NAME="PEW-EFH"
-  * PROJECT_DIR=/usr/local/apps/PEW-EFH/mp
-  * VIRTUALENV_DIR=/usr/local/apps/PEW-EFH/pew-env
-  * APP_DB_NAME="efh"
+  * PROJECT_NAME="COMPASS"
+  * PROJECT_DIR=/usr/local/apps/COMPASS/mp
+  * VIRTUALENV_DIR=/usr/local/apps/COMPASS/odfw-env
+  * APP_DB_NAME="compass"
   * check `CREATE DATABASE` and `\connect` values (should be `$APP_DB_NAME`)
   * all 'su - vagrant' instances are replaced with 'bash'
   * PIP_DOWNLOAD_CACHE=/home/ubuntu/.pip_download_cache
@@ -59,7 +57,7 @@
 
 `sudo su postgres`
 
-`createuser -P efhdbuser` <- from settings above, same with pw
+`createuser -P compassdbuser` <- from settings above, same with pw
 
 `exit`
 
@@ -71,23 +69,19 @@ Add db user to pg_hba.conf:
 * save and close
 * restart postgres: `sudo service postgresql restart`
 
-`/usr/local/apps/PEW-efh/scripts/provision.sh`  <- whatever you named your provisioning script
+`sudo /usr/local/apps/COMPASS/scripts/provision.sh`  <- whatever you named your provisioning script
 
-`sudo chown -R {username} /usr/local/apps/PEW-EFH/mp/logs/`
+`sudo chown -R {username} /usr/local/apps/COMPASS/mp/logs/`
 
-`dj loaddata /usr/local/apps/PEW-EFH/mp/fixtures/layer-data.json`
+`dj syncdb`
 
-`dj loaddata /usr/local/apps/PEW-EFH/mp/fixtures/project-settings.json`
-
-`dj loaddata /usr/local/apps/PEW-EFH/mp/fixtures/project-settings.json`
-
-Get the SQL file created in the first steps of [this process](https://github.com/point97/marine-planner/blob/ofr/docs/Updating_for_new_grid.md#create-a-sql-file-and-load-new-gridcell-data) and put it somewhere handy.
-
-Following along, use these variations on those steps to load the data:
-
-`psql -U postgres -d efh -f /usr/local/apps/PEW-EFH/data/PEW_5nm_PUG.sql` <-replace file and path with your own
+`dj migrate`
 
 `dj install_media`
+
+`dj loaddata /usr/local/apps/COMPASS/mp/fixtures/layer-data.json`
+
+`dj loaddata /usr/local/apps/COMPASS/mp/fixtures/project-settings.json`
 
 use `djrun` to test that things are working as expected
 
