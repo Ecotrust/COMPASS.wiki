@@ -92,13 +92,13 @@ From inside your virualenv:
 * `sudo apt-get install libpcre3 libpcre3-dev`
 * `apt-get install uwsgi uwsgi-plugin-python`
 * `pip install uwsgi`
-* test uwsgi install with `uwsgi --http :8000 --wsgi-file /usr/local/apps/PEW-EFH/mp/wsgi.py`
+* test uwsgi install with `uwsgi --http :8000 --wsgi-file /usr/local/apps/COMPASS/mp/wsgi.py`
 * `sudo apt-get install nginx`
-* `sudo cp /usr/local/apps/PEW-EFH/deploy/efh.conf /etc/nginx/sites-available/efh`
+* `sudo cp /usr/local/apps/COMPASS/deploy/compass.conf /etc/nginx/sites-available/compass`
 * `sudo rm /etc/nginx/sites-enabled/default`
-* `sudo ln -s /etc/nginx/sites-available/efh /etc/nginx/sites-enables/efh`
+* `sudo ln -s /etc/nginx/sites-available/compass /etc/nginx/sites-enabled/compass`
 * `sudo service nginx (re)start`
-* copy relevant content from deploy/rc.local.template to /etc/rc.local to run uwsgi ini (deploy/efh_uwsgi.ini) on boot
-* `sudo chmod 777 /usr/local/apps/PEW-EFH/mp/logs/main.log` <- TODO: make this not necessary
-* `sudo reboot 0`
+* copy relevant content from deploy/rc.local.template to /etc/rc.local to run uwsgi ini (deploy/compass_uwsgi.ini) on boot
+* `sudo chmod 777 /usr/local/apps/COMPASS/mp/logs/main.log` <- TODO: make this not necessary
+* `sudo reboot`
 * In a few minutes, test your URL in a browser to see that everything came up as expected
