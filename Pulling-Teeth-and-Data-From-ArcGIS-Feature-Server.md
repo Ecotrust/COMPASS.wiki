@@ -5,6 +5,8 @@ Currently OL2 Does not pull non-image (i.e. Vector/JSON ) data from ArcGIS Serve
 
 ## The Pieces
 
+### [ArcGIS FeatureService](http://resources.arcgis.com/en/help/arcgis-rest-api/index.html#/Feature_Service/02r3000000z2000000/)
+
 ### [OL2 Layers](http://dev.openlayers.org/releases/OpenLayers-2.13.1/doc/apidocs/files/OpenLayers/Layer-js.html)
 * [ArcGIS93Rest](http://dev.openlayers.org/releases/OpenLayers-2.13.1/doc/apidocs/files/OpenLayers/Layer/ArcGIS93Rest-js.html)
   * Assumes image type - attempts to copy/hack into an ArcVector layer have thus far been futile
@@ -54,4 +56,4 @@ Currently OL2 Does not pull non-image (i.e. Vector/JSON ) data from ArcGIS Serve
   * Likely more difficult to include report definition
 * Estimate: 3-5 days
 
-NOTE: All estimates do not count time for defining reports.
+NOTE: All estimates do not count time for defining queries/reports.
