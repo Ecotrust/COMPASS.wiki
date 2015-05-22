@@ -31,7 +31,7 @@ Currently OL2 Does not pull non-image (i.e. Vector/JSON ) data from ArcGIS Serve
 ### Marine Planner/OL connections
 *
 
-## The Decisions
+## The Decision Options
 
 ### 1. Update Marine Planner to use OL3
 * Pros:
