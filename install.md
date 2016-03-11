@@ -32,6 +32,7 @@
   * postgresql-9.3
   * postgresql-9.3-postgis-2.1
   * postgresql-server-dev-9.3
+  * libjpeg-dev
 
 * Check out the code into /usr/local/apps/
 * Create and update mp/settings_local.py
