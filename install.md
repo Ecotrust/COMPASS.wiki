@@ -68,8 +68,8 @@
 Add db user to pg_hba.conf:
 * `vim /etc/postgresql/9.3/main/pg_hba.conf`
 * add lines:
-  * `host    compassdbuser   dbname    127.0.0.1/32  trust`   
-  * `host    compassdbuser   dbname    ::1/128       trust`
+  * `host    dbname(or 'all')    compassdbuser    127.0.0.1/32  trust`   
+  * `host    dbname(or 'all)     compassdbuser    ::1/128       trust`
 * save and close
 * restart postgres: `sudo service postgresql restart`
 
