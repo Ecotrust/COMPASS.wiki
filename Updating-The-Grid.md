@@ -1,4 +1,4 @@
-# Updating EFH with new planning grids
+# Updating COMPASS with new planning grids
 
 ## Inspect shapefile
 
