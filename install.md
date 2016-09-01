@@ -109,3 +109,19 @@ From inside your virualenv:
 * `sudo chmod 777 /usr/local/apps/COMPASS/mp/logs/main.log` <- TODO: make this not necessary
 * `sudo reboot`
 * In a few minutes, test your URL in a browser to see that everything came up as expected
+
+## PUBLIC DRAWING
+If you are intending to allow public drawing on your install, you will want to follow these additional steps:
+* get fetch/merge
+* the scenarios/migrations/0003_auto__del... file does not seem to play well. Grab the version on the ODFW production server
+* manage.py syncdb, migrate, and install_media
+* In the admin, create a user with username 'public'
+* chown www-data the following directories:
+  * media/extracted/
+  * media/planning_unit_sql/
+  * mediaroot/csvs/
+* Use the admin hex-import script to import new base data
+* Be sure that you have the correct species lookups (manage.py import_report_lookups)
+* Set a cron job to clean out the mediaroot/csvs/ directory
+* Set settings_local.py with `PUBLIC_CSV_DIR = '/home/vagrant/marine-planner/mediaroot/csvs/'` or similar
+* Be sure to install the public-drawing branch of Madrona in your environment
