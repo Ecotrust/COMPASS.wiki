@@ -21,6 +21,7 @@
 * `vagrant ssh`
   * `dj syncdb`
     * create superuser now
+  * `dj migrate`
   * ~~`dj loaddata data_manager/fixtures/ofr_data_manager.json`~~ [ dj is alias for `python manage.py` ]
   * ~~`dj loaddata mp-settings/fixtures/ofr_mp_settings.json`~~
   * `dj loaddata ../mp/fixtures/project_settings.json`
