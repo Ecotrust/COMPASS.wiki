@@ -37,9 +37,9 @@ sudo -u postgres psql -c "CREATE EXTENSION postgis; CREATE EXTENSION postgis_top
 ```
 Add db user to pg_hba.conf:
 * `vim /etc/postgresql/10/main/pg_hba.conf`
-* add lines:
+* add line to bottom:
    ```
-   local   compass    compassdbuser    127.0.0.1/32  trust
+   local   compass    USERNAME    127.0.0.1/32  trust
    ```
 * save and close
 * restart postgres: `sudo service postgresql restart`
@@ -80,6 +80,13 @@ Edit /usr/local/apps/COMPASS/mp/settings_local.py:
 `sudo chown -R {username} /usr/local/apps/COMPASS/mp/logs/`
 
 ### Create `dj` Alias
+`sudo vim ~/.bashrc`
+add this to the bottom:
+```
+alias dj="/usr/local/apps/COMPASS/env/bin/python3 /usr/local/apps/COMPASS/mp/manage.py"
+alias djrun="dj runserver 0:8000 --noreload"
+```
+exit out of the ssh session and ssh back in again
 
 ### Final Django setups steps
 ```
