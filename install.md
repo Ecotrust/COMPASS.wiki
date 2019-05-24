@@ -12,7 +12,7 @@
   * libjpeg-dev
 
 ### Install dependencies (Ubuntu 18.04 LTS, python 3 2019 overhaul)
-`sudo apt install git python3 python3-dev python3-virtualenv python3-pip postgresql postgresql-contrib postgis postgresql-server-dev-10 libjpeg-dev gdal-bin python-gdal python3-gdal -y`
+`sudo apt install git python3 python3-dev python3-virtualenv python3-pip postgresql postgresql-contrib postgis postgresql-server-dev-10 libjpeg-dev gdal-bin python-gdal python3-gdal libgdal-dev -y`
 
 ### Create Apps directory:
 ```
@@ -56,6 +56,15 @@ source /usr/local/apps/COMPASS/env/bin/activate
 ```
 pip install -r /usr/local/apps/COMPASS/requirements.txt
 ```
+
+### Installing PyGDAL
+Currently PyGDAL is a bit of a pain to install...
+```
+pip uninstall numpy
+gdal-config --version
+```
+* Capture the output of that last command (such as `2.2.3`)
+* Increment the last digit by 1 and plug it in to `pip install "pygdal<X.Y.Z"` (such as `pip install "pygdal<2.2.4"`)
 
 ### Set local Django settings
 ```
