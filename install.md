@@ -97,11 +97,12 @@ alias djrun="dj runserver 0:8000 --noreload"
 ```
 exit out of the ssh session and ssh back in again
 
-### Final Django setups steps
+### Final Django setup steps
 ```
 dj syncdb
 dj migrate
 dj install_media
+dj enable_sharing all
 dj loaddata /usr/local/apps/COMPASS/mp/fixtures/layer-data.json
 dj loaddata /usr/local/apps/COMPASS/mp/fixtures/project-settings.json
 ```
