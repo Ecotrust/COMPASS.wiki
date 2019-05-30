@@ -108,6 +108,18 @@ dj loaddata /usr/local/apps/COMPASS/mp/fixtures/project-settings.json
 ```
 use `djrun` to test that things are working as expected
 
+### Loading a PostgreSQL dump file
+If you are loading data from an existing database (created with something like `pg_dump compass > ./compass_dump_20190529.sql`) and are starting from scratch on a new install, do the following:
+* Identify the users/owners of the database that was dumped
+   * Update both your django settings and PostgreSQL settings (pg_hba) to include those users/owners
+   * restart PostgreSQL
+* Change to postgres user: `sudo su postgres`
+   * Drop your old DB: `dropdb compass`
+   * Read in the file: `psql compass < ./compass_dump_20190529.sql`
+   * Exit back to your primary user: `exit`
+* Run migrations, but you need to fake the initial DB creation: `dj migrate --fake-initial`
+
+
 ## Installing on NGINX/uWSGI 
 For reference [go here](http://uwsgi-docs.readthedocs.org/en/latest/tutorials/Django_and_nginx.html)
 
