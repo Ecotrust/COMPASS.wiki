@@ -115,6 +115,7 @@ If you are loading data from an existing database (created with something like `
    * restart PostgreSQL
 * Change to postgres user: `sudo su postgres`
    * Drop your old DB: `dropdb compass`
+   * Create an empty DB: `createdb compass`
    * Read in the file: `psql compass < ./compass_dump_20190529.sql`
    * Exit back to your primary user: `exit`
 * Run migrations, but you need to fake the initial DB creation: `dj migrate --fake-initial`
