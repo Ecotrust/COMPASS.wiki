@@ -123,6 +123,8 @@ If you are loading data from an existing database (created with something like `
 
 ## Installing on NGINX/uWSGI 
 For reference [go here](http://uwsgi-docs.readthedocs.org/en/latest/tutorials/Django_and_nginx.html)
+ > TODO: Update with newer emperor approach
+Figure out why uwsgi isn't firing on boot
 
 From inside your virualenv:
 * `sudo apt-get install libpcre3 libpcre3-dev`
@@ -135,7 +137,7 @@ From inside your virualenv:
 * `sudo ln -s /etc/nginx/sites-available/compass /etc/nginx/sites-enabled/compass`
 * `sudo service nginx (re)start`
 * copy relevant content from deploy/rc.local.template to /etc/rc.local to run uwsgi ini (deploy/compass_uwsgi.ini) on boot
-* `sudo chmod 777 /usr/local/apps/COMPASS/mp/logs/main.log` <- TODO: make this not necessary
+* `sudo chmod 666 /usr/local/apps/COMPASS/mp/logs/main.log` <- TODO: make this not necessary
 * `sudo reboot`
 * In a few minutes, test your URL in a browser to see that everything came up as expected
 
@@ -154,6 +156,10 @@ If you are intending to allow public drawing on your install, you will want to f
 * Set a cron job to clean out the mediaroot/csvs/ directory
 * Set settings_local.py with `PUBLIC_CSV_DIR = '/home/vagrant/marine-planner/mediaroot/csvs/'` or similar
 * Be sure to install the public-drawing branch of Madrona in your environment
+   * py3 branch contains public-drawing by default
+
+### Fonts
+TODO: write notes on importing fonts
 
 ## VM Setup (deprecated)
 ### Dependencies
