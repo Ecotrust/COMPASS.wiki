@@ -97,6 +97,12 @@ alias djrun="dj runserver 0:8000 --noreload"
 ```
 exit out of the ssh session and ssh back in again
 
+### Enable layer fixture import/export
+```
+mkdir /usr/local/apps/COMPASS/mediaroot/data_manager_uploads
+chgrp www-data /usr/local/apps/COMPASS/mediaroot/data_manager_uploads
+```
+
 ### Final Django setup steps
 ```
 dj syncdb
