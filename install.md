@@ -105,9 +105,8 @@ chgrp www-data /usr/local/apps/COMPASS/mediaroot/data_manager_uploads
 
 ### Final Django setup steps
 ```
-dj syncdb
 dj migrate
-dj install_media
+dj collectstatic
 dj enable_sharing all
 dj loaddata /usr/local/apps/COMPASS/mp/fixtures/layer-data.json
 dj loaddata /usr/local/apps/COMPASS/mp/fixtures/project-settings.json
@@ -126,26 +125,74 @@ If you are loading data from an existing database (created with something like `
    * Exit back to your primary user: `exit`
 * Run migrations, but you need to fake the initial DB creation: `dj migrate --fake-initial`
 
-
 ## Installing on NGINX/uWSGI 
 For reference [go here](http://uwsgi-docs.readthedocs.org/en/latest/tutorials/Django_and_nginx.html)
  > TODO: Update with newer emperor approach
 Figure out why uwsgi isn't firing on boot
 
 From inside your virualenv:
-* `sudo apt-get install libpcre3 libpcre3-dev`
-* `apt-get install uwsgi uwsgi-plugin-python`
+* `sudo apt-get install nginx uwsgi uwsgi-plugin-python3 -y`
 * `pip install uwsgi`
 * test uwsgi install with `uwsgi --http :8000 --wsgi-file /usr/local/apps/COMPASS/mp/wsgi.py`
-* `sudo apt-get install nginx`
 * `sudo cp /usr/local/apps/COMPASS/deploy/compass.conf /etc/nginx/sites-available/compass`
 * `sudo rm /etc/nginx/sites-enabled/default`
 * `sudo ln -s /etc/nginx/sites-available/compass /etc/nginx/sites-enabled/compass`
-* `sudo service nginx (re)start`
-* copy relevant content from deploy/rc.local.template to /etc/rc.local to run uwsgi ini (deploy/compass_uwsgi.ini) on boot
+* `sudo cp /usr/local/apps/COMPASS/deploy/emperor.ini /etc/uwsgi/`
+* `sudo cp /usr/local/apps/COMPASS/deploy/uwsgi.service /etc/systemd/system/`
+* `sudo systemctl enable uwsgi.service`
+* `sudo cp /usr/local/apps/COMPASS/deploy/compass_uwsgi.ini /etc/uwsgi/apps-enabled/compass.ini`
+* `sudo service nginx start`
+* `sudo service nginx restart`
+* copy relevant content from deploy/rc.local.template to /etc/rc.local
+* `sudo chmod +x /usr/local/apps/COMPASS/deploy/restart_nginx.sh`
 * `sudo chmod 666 /usr/local/apps/COMPASS/mp/logs/main.log` <- TODO: make this not necessary
 * `sudo reboot`
 * In a few minutes, test your URL in a browser to see that everything came up as expected
+
+## Additional Production Server Setup Tasks:
+### Munin
+`sudo apt-get install munin munin-node -y`
+
+### Swapspace
+```
+sudo fallocate -l 1G /swapfile
+sudo chmod 600 /swapfile
+sudo mkswap /swapfile
+sudo swapon /swapfile
+sudo cp /etc/fstab /etc/fstab.bak
+echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab
+```
+
+### Email
+* `sudo apt install postfix -y`
+   * Follow steps for "Internet Site" - hopefully you have a url already. If not you can change these settings later
+* `Sudo apt install postgrey -y`
+* When you have a url (if you didn’t enter is for ‘System mail name’ while installing postfix) you can edit /etc/postfix/main.cf and update ‘myhostname’ with your url.
+* You should also set up spf records in your dns manager. Doing so is beyond the scope of this document.
+* The same with an Mx record
+* Update your Site’s name in the “site” section of the django admin to reflect your URL.
+* Restart postfix
+
+### Unattended Updates
+* `sudo apt install unattended-upgrades`
+* `sudo vim /etc/apt/apt.conf.d/50unattended-upgrades`
+   * Uncomment the "...-updates" line
+   * Uncomment and configure:
+      * Mail
+      * MailOnlyOnError
+   * Remove-Unused-Kernel-Packages "true";
+   * Remove-Unused-Dependencies "true";
+   * Automatic-Reboot "true";
+   * Automatic-Reboot-Time "8:00";
+      * The above assumes a UTC server with assumed 1 or 2 AM Pacific time downtime
+* `sudo vim /etc/apt/apt.conf.d/20auto-upgrades`
+```
+APT::Periodic::Update-Package-Lists "1";
+APT::Periodic::Download-Upgradeable-Packages "1";
+APT::Periodic::AutocleanInterval "7";
+APT::Periodic::Unattended-Upgrade "1";
+```
+* `sudo unattended-upgrades --dry-run --debug`
 
 ## PUBLIC DRAWING
 If you are intending to allow public drawing on your install, you will want to follow these additional steps:
