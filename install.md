@@ -39,7 +39,7 @@ Add db user to pg_hba.conf:
 * `vim /etc/postgresql/10/main/pg_hba.conf`
 * add line to bottom:
    ```
-   local   compass    USERNAME    127.0.0.1/32  trust
+   local   compass    USERNAME                  trust
    ```
 * save and close
 * restart postgres: `sudo service postgresql restart`
@@ -210,7 +210,10 @@ If you are intending to allow public drawing on your install, you will want to f
 * Be sure to install the public-drawing branch of Madrona in your environment
    * py3 branch contains public-drawing by default
 
-### Old PUBLIC DRAWING NOTES (Deprecated)
+## (Optional) Install a Dev (Stage) Instance of Compass
+[Follow along with this document.](Installing-Dev-Compass)
+
+## Old PUBLIC DRAWING NOTES (Deprecated)
 * get fetch/merge
 * the scenarios/migrations/0003_auto__del... file does not seem to play well. Grab the version on the ODFW production server
 * manage.py syncdb, migrate, and install_media
