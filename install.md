@@ -196,9 +196,6 @@ APT::Periodic::Unattended-Upgrade "1";
 
 ## PUBLIC DRAWING
 If you are intending to allow public drawing on your install, you will want to follow these additional steps:
-* get fetch/merge
-* the scenarios/migrations/0003_auto__del... file does not seem to play well. Grab the version on the ODFW production server
-* manage.py syncdb, migrate, and install_media
 * In the admin, create a user with username 'public'
 * chown www-data the following directories:
   * media/extracted/
@@ -207,15 +204,27 @@ If you are intending to allow public drawing on your install, you will want to f
 * Use the admin hex-import script to import new base data
 * Be sure that you have the correct species lookups (manage.py import_report_lookups)
 * Set a cron job to clean out the mediaroot/csvs/ directory
+   * `sudo crontab -e`
+   * see deploy/cron_job.sh for suggested content
 * Set settings_local.py with `PUBLIC_CSV_DIR = '/home/vagrant/marine-planner/mediaroot/csvs/'` or similar
 * Be sure to install the public-drawing branch of Madrona in your environment
    * py3 branch contains public-drawing by default
 
-### Fonts
-TODO: write notes on importing fonts
+### Old PUBLIC DRAWING NOTES (Deprecated)
+* get fetch/merge
+* the scenarios/migrations/0003_auto__del... file does not seem to play well. Grab the version on the ODFW production server
+* manage.py syncdb, migrate, and install_media
 
-## VM Setup (deprecated)
-### Dependencies
+## Fonts
+* locate an internal copy of the file "compass_fonts.css"
+   * copy it to `/usr/local/apps/COMPASS/media/compass/css/`
+* locate an internal copy of the 'fonts' directory
+   * this contains bebasneue files, opensans files, and a trade-gothic directory
+   * copy  it to `/usr/local/apps/COMPASS/media/compass/`
+* run `dj collectstatic` on the new Compass server
+
+# VM Setup (deprecated)
+## Dependencies
 * git
 * vagrant
 
