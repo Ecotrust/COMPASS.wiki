@@ -108,8 +108,8 @@ chgrp www-data /usr/local/apps/COMPASS/mediaroot/data_manager_uploads
 dj migrate
 dj collectstatic
 dj enable_sharing all
-dj loaddata /usr/local/apps/COMPASS/mp/fixtures/layer-data.json
-dj loaddata /usr/local/apps/COMPASS/mp/fixtures/project-settings.json
+dj loaddata /usr/local/apps/COMPASS/mp/fixtures/layer_data.json
+dj loaddata /usr/local/apps/COMPASS/mp/fixtures/project_settings.json
 ```
 use `djrun` to test that things are working as expected
 
