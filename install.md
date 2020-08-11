@@ -150,6 +150,12 @@ From inside your virualenv:
 * In a few minutes, test your URL in a browser to see that everything came up as expected
 
 ## Additional Production Server Setup Tasks:
+### Google Analytics
+Please review the following: 
+* Login Credentials for accessing an appropriate Google Account
+* Google's documentation on inserting a script into your HTML's head block to enable tacking
+   * This should be done manually to keep keys out of the repository
+   * This should be inserted into the planner.html file
 ### Munin
 `sudo apt-get install munin munin-node -y`
 
